@@ -33,7 +33,7 @@ export const cloud = {
     if (!this.ready || !f || f.state !== h.get('state') || Date.now() - f.t > 9e5) return 'fehler';
     if (h.has('error')) return h.get('error') === 'access_denied' ? 'abbruch' : 'fehler';
     try {
-      const j = await post(ID + 'signInWithIdp?key=' + C.apiKey, { postBody: new URLSearchParams({ id_token: h.get('id_token'), providerId: 'google.com', nonce: f.nonce }).toString(), requestUri: here(), returnSecureToken: true });
+      const j = await post(ID + 'signInWithIdp?key=' + C.apiKey, { postBody: new URLSearchParams({ id_token: h.get('id_token'), providerId: 'google.com', nonce: f.nonce }).toString(), requestUri: 'http://localhost', returnSecureToken: true });
       auth = { uid: j.localId, email: j.email || '', id: j.idToken, ref: j.refreshToken, exp: Date.now() + j.expiresIn * 1000 }; set(AUTH, auth);
       if (get(SYNC)?.uid !== auth.uid) { const o = get(SYNC); set(SYNC, { uid: auth.uid, rev: null, at: 0, foreign: !!o }); } return 'ok';
     } catch (e) { console.warn('Anmeldung:', e.message); return 'fehler'; }
